@@ -1,0 +1,15 @@
+{
+  "name": "streamplay",
+  "version": "1.0.0",
+  "description": "Site de streaming com login Google e aprovacao do admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

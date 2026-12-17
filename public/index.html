@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamPlay</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo">STREAM<span>PLAY</span></div>
+  <nav id="menu" class="hidden">
+    <button onclick="filtrar('todos')">Início</button>
+    <button onclick="filtrar('Filme')">Filmes</button>
+    <button onclick="filtrar('Série')">Séries</button>
+    <button id="btnAdmin" class="hidden" onclick="mostrarAdmin()">👑 Admin</button>
+  </nav>
+  <div>
+    <span id="userEmail"></span>
+    <button id="btnSair" class="hidden" onclick="sair()">Sair</button>
+  </div>
+</header>
+
+<!-- TELA DE LOGIN -->
+<section id="telaLogin" class="centro">
+  <h1>Bem-vindo ao StreamPlay 🍿</h1>
+  <p>Entre com sua conta Google. Seu acesso precisa ser aprovado pelo admin.</p>
+  <button class="btn-google" onclick="entrarComGoogle()">Entrar com Google</button>
+  <p id="erroLogin" class="erro"></p>
+</section>
+
+<!-- AGUARDANDO APROVAÇÃO -->
+<section id="telaPendente" class="centro hidden">
+  <h1>⏳ Aguardando aprovação</h1>
+  <p>Seu cadastro foi criado! O admin precisa aprovar seu acesso.<br>Quando aprovar, é só recarregar esta página.</p>
+</section>
+
+<!-- RECUSADO -->
+<section id="telaRecusado" class="centro hidden">
+  <h1>🚫 Acesso não aprovado</h1>
+  <p>Seu acesso não foi aprovado pelo admin.</p>
+</section>
+
+<!-- CATÁLOGO -->
+<main id="telaCatalogo" class="hidden">
+  <div class="busca"><input id="busca" placeholder="🔎 Buscar filme ou série..." oninput="renderizar()"></div>
+  <div id="grid" class="grid"></div>
+  <p id="vazio" class="centro hidden">Nenhum título ainda.</p>
+</main>
+
+<!-- PAINEL ADMIN -->
+<section id="telaAdmin" class="hidden">
+  <h2>👑 Painel do Admin</h2>
+  <h3>Pedidos de acesso pendentes</h3>
+  <div id="listaPendentes"></div>
+  <h3>Usuários aprovados</h3>
+  <div id="listaAprovados"></div>
+  <h3>Adicionar filme / série</h3>
+  <form id="formTitulo">
+    <input id="tNome" placeholder="Nome *" required>
+    <select id="tTipo"><option>Filme</option><option>Série</option></select>
+    <select id="tGenero"><option>Ação</option><option>Drama</option><option>Terror</option><option>Família</option><option>Ficção</option><option>Romance</option><option>Comédia</option></select>
+    <input id="tAno" placeholder="Ano" type="number">
+    <input id="tDuracao" placeholder="Duração (ex: 1h 45min)">
+    <input id="tNota" placeholder="Nota 0 a 10" type="number" step="0.1" min="0" max="10">
+    <textarea id="tSinopse" placeholder="Sinopse"></textarea>
+    <button type="submit">Salvar título</button>
+  </form>
+  <button onclick="voltarCatalogo()">← Voltar ao catálogo</button>
+</section>
+
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

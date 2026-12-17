@@ -1,0 +1,19 @@
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0b0b12;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;background:#141422;position:sticky;top:0;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900}.logo span{color:#e50914}
+button{background:#262640;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+button:hover{background:#e50914}
+.hidden{display:none!important}
+.centro{text-align:center;padding:80px 20px}
+.btn-google{background:#fff;color:#111;font-size:17px;font-weight:bold;padding:14px 28px;border-radius:30px}
+.erro{color:#ff6b6b}
+.busca{padding:20px}.busca input{width:100%;padding:14px;border-radius:10px;border:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:0 20px 40px}
+.card{background:linear-gradient(160deg,#3a1c71,#d76d77,#ffaf7b);border-radius:14px;padding:18px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.card h3{margin:0 0 6px}.card p{font-size:13px;opacity:.92}
+section{padding:20px}
+form{display:grid;gap:10px;max-width:520px}
+input,select,textarea{padding:12px;border-radius:8px;border:0;font-size:15px}
+.usuario{background:#1b1b2c;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.aprovar{background:#1db954}.recusar{background:#e50914}

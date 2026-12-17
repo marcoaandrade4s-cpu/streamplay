@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function admin() { return logado() && request.auth.token.email == 'marcoaandrade4s@gmail.com'; }
+    function aprovado() {
+      return admin() || (logado() &&
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.status == 'aprovado');
+    }
+    match /usuarios/{uid} {
+      allow read: if admin() || request.auth.uid == uid;
+      // Usuário só cria o próprio cadastro como "pendente"
+      allow create: if request.auth.uid == uid &&
+        (request.resource.data.status == 'pendente' || admin());
+      // Só o admin aprova/recusa
+      allow update, delete: if admin();
+    }
+    match /titulos/{id} {
+      allow read: if aprovado();
+      allow write: if admin();
+    }
+  }
+}
